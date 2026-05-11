@@ -5,7 +5,7 @@ import type { ReactNode } from 'react'
 
 type ModalProps = {
 children?: ReactNode;
-info: infoType;
+info: infoType | null;
 show: boolean;
 onClose: () => void;
 }
@@ -20,10 +20,10 @@ return ( show &&
     <div className={styles.backdrop}>
   <div className={styles.modal}>
     <button className={styles.buttonClose} onClick={onClose}> X </button>
-    <img src={info.links?.mission_patch_small} width='250px' height='250px' className={styles.img}/> 
-    <b> Mission name: </b> <p> {info.mission_name}</p>
-    <b> Rocket_name: </b> <p> {info.rocket?.rocket_name} </p>
-    <b> Details: </b> <p> {info.details}  </p>
+    <img src={info?.links?.mission_patch_small} width='250px' height='250px' className={styles.img}/>
+    <b> Mission name: </b> <p> {info?.mission_name}</p>
+    <b> Rocket_name: </b> <p> {info?.rocket?.rocket_name} </p>
+    <b> Details: </b> <p> {info?.details}  </p>
     </div> 
     </div>, 
     document.body

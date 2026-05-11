@@ -47,7 +47,7 @@ const renderList = () =>
 describe('ListCard', () => {
   beforeEach(() => {
     // мокаем fetch перед каждым тестом
-    global.fetch = vi.fn(() =>
+    globalThis.fetch = vi.fn(() =>
       Promise.resolve({
         ok: true,
         json: () => Promise.resolve(mockApiResponse),
@@ -66,8 +66,8 @@ describe('ListCard', () => {
 
   it('делает запрос к SpaceX API при монтировании', () => {
     renderList();
-    expect(global.fetch).toHaveBeenCalledTimes(1);
-    expect(global.fetch).toHaveBeenCalledWith(
+    expect(globalThis.fetch).toHaveBeenCalledTimes(1);
+    expect(globalThis.fetch).toHaveBeenCalledWith(
       'https://api.spacexdata.com/v3/launches?launch_year=2020',
       expect.any(Object)
     );
